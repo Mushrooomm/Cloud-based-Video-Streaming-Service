@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Video Library</title>
+    <style>
+        body { font-family: Arial, sans-serif; padding: 20px; background: #f0f0f0; }
+        h1 { text-align: center; }
+        .video-grid { display: flex; flex-wrap: wrap; gap: 20px; justify-content: center; }
+        .video-card { background: white; padding: 10px; border-radius: 10px; box-shadow: 0 2px 6px rgba(0,0,0,0.2); width: 300px; }
+        video { width: 100%; border-radius: 5px; }
+        .video-title { text-align: center; margin-top: 5px; font-weight: bold; }
+    </style>
+</head>
+<body>
+    <h1>Video Library</h1>
+    <div class="video-grid">
+        {% for url in videos %}
+        <div class="video-card">
+            <video controls>
+                <source src="{{ url }}" type="video/mp4">
+                Your browser does not support the video tag.
+            </video>
+            <div class="video-title">{{ url.split('/')[-1] }}</div>
+        </div>
+        {% endfor %}
+    </div>
+</body>
+</html>
+
